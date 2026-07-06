@@ -89,8 +89,6 @@ The monitoring architecture consists of a Docker-hosted Zabbix Server that colle
 
 The monitoring server hosts the Zabbix Server, PostgreSQL database, and Web Interface inside Docker containers. Linux and Windows endpoints communicate with the monitoring server over the virtual network.
 
-![Network Topology](architecture/network-topology.png)
-
 ## Installation Guide
 
 The deployment documentation currently includes:
