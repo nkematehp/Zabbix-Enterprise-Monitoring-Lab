@@ -1,181 +1,181 @@
 # Zabbix Infrastructure Monitoring Homelab
 
-A production-inspired infrastructure monitoring homelab demonstrating the deployment, configuration, and operation of Zabbix using Docker to monitor Linux and Windows systems, infrastructure services, and application health.
-
-## Project Status
-
-🚧 Documentation is currently in progress.
-
-The lab environment has been built, and I am currently finalizing the deployment guides, monitoring configuration notes, screenshots, and troubleshooting documentation. The remaining documentation will be added gradually as the project is cleaned up and organized.
-
-## Project Overview
-
-This project demonstrates the deployment and configuration of a centralized infrastructure monitoring platform using **Zabbix** running in Docker.
-
-The monitoring environment provides real-time visibility into Linux and Windows systems by collecting performance metrics, monitoring host availability, visualizing resource utilization, and generating alerts for infrastructure issues.
-
-## Related Project
-
-This project builds upon the virtual environment created for my **[Wazuh SOC Detection Homelab](https://github.com/nkematehp/wazuh-soc-detection-home-lab)**.
-
-The operating systems, virtual network, and infrastructure remain the same, while this project focuses on deploying and configuring **Zabbix** for infrastructure monitoring, visualization, and alerting.
+A Zabbix-based infrastructure monitoring homelab for monitoring host availability, network connectivity, CPU and memory utilization, and Wazuh availability across Windows and Linux systems.
 
 ## Features
 
 - Docker-based Zabbix deployment
-- Linux and Windows endpoint monitoring
-- Monitoring server self-monitoring
-- Host availability monitoring
-- CPU, memory, disk, and network monitoring
-- Performance graphs
-- Trigger-based monitoring
-- Email alert notifications
-- Zabbix Web Interface
-- PostgreSQL backend
+- Windows and Linux host monitoring
+- Zabbix agent availability monitoring
+- ICMP-based network monitoring
+- CPU and memory monitoring
+- Wazuh service, API and agent availability monitoring
+- Custom monitoring items and triggers
+- Infrastructure monitoring dashboards
+- Problem and recovery email notifications
 
-## Monitoring Scope
+## Why I Built This
 
-The Zabbix monitoring platform currently monitors the following systems:
+I built this project to gain hands-on experience with Zabbix, particularly in configuring infrastructure monitoring, creating dashboards, extending monitoring through custom scripts and testing automated alerts.
 
-- Monitoring Server
-- Ubuntu Server
-- Windows Endpoint
+I also wanted to understand how monitoring tools can help identify and troubleshoot infrastructure failures.
 
-The project focuses on host monitoring, resource utilization, service availability, and infrastructure alerting using Zabbix Agents.
+## Related Project
+
+This project builds on my [Wazuh SOC Detection Homelab](https://github.com/nkematehp/wazuh-soc-detection-home-lab), using the existing monitoring server and endpoints.
+
+While the Wazuh project focuses on security monitoring and threat detection, this project focuses on infrastructure availability and performance.
 
 ## Lab Environment
 
 | System | Role | IP Address | RAM | vCPU |
-|---------|------|------------|------|------|
-| Monitoring Server | Ubuntu 22.04 LTS | 192.168.211.156 | 4 GB | 2 |
-| Ubuntu Server | Ubuntu Server 24.04 LTS | 192.168.211.157 | 1 GB | 1 |
-| Windows Endpoint | Windows 10 | 192.168.211.158 | 2 GB | 2 |
+|---|---|---|---|---|
+| Monitoring Server | Zabbix and Wazuh Server | 192.168.211.156 | 6 GB | 2 |
+| Ubuntu Server | Linux Endpoint | 192.168.211.157 | 1 GB | 1 |
+| Windows 10 Home | Windows Endpoint | 192.168.211.158 | 2 GB | 2 |
 
-The operating systems and virtual machines used in this project were previously deployed as part of my **Wazuh SOC Detection Homelab**. This project begins with Docker installation and focuses entirely on infrastructure monitoring using Zabbix.
+The Zabbix Server monitors three hosts:
 
-## Technologies Used
-
-### Monitoring
-
-- Zabbix 7.x
-- Zabbix Agent
-
-### Containerization
-
-- Docker
-- Docker Compose
-
-### Database
-
-- PostgreSQL
-
-### Operating Systems
-
-- Ubuntu 22.04 LTS
-- Ubuntu Server 24.04 LTS
-- Windows 10
-
-### Virtualization
-
-- VMware Workstation Pro
+- monitoring-server
+- ubuntu-server
+- windows-endpoint
 
 ## Architecture
 
-The monitoring architecture consists of a Docker-hosted Zabbix Server that collects metrics from Linux and Windows endpoints through Zabbix Agents. Collected data is stored in PostgreSQL and visualized through the Zabbix Web Interface.
+Zabbix Server, PostgreSQL and the Zabbix web interface run in Docker containers on the monitoring server. Wazuh runs directly on the same host.
+
+Zabbix agents collect monitoring data from all three hosts, while the ICMP Ping template is used to monitor network reachability.
 
 ![Zabbix Architecture](architecture/zabbix-architecture.png)
 
-## Network Topology
-
-The monitoring server hosts the Zabbix Server, PostgreSQL database, and Web Interface inside Docker containers. Linux and Windows endpoints communicate with the monitoring server over the virtual network.
-
 ![Network Topology](architecture/network-topology.png)
 
-## Installation Guide
+## Technologies Used
 
-The deployment documentation currently includes:
-
-- [Docker Installation](deployment/docker-installation.md)
-- [Zabbix Installation](deployment/zabbix-installation.md)
-- [Linux Agent Installation](deployment/linux-agent-installation.md)
-- [Windows Endpoint Agent Installation](deployment/windows-endpoint-agent.md)
-- [Host Registration](deployment/host-registration.md)
-
-Additional deployment and monitoring documentation will be added as the project evolves.
+- VMware Workstation Pro
+- Ubuntu Server 22.04 LTS
+- Ubuntu Server 24.04 LTS
+- Windows 10 Home
+- Docker and Docker Compose
+- Zabbix 7.0 LTS
+- Zabbix Agent and Zabbix Agent 2
+- PostgreSQL
+- Wazuh
+- Bash
+- REST API
+- ICMP
+- SMTP
 
 ## Monitoring Configuration
 
-The monitoring platform currently includes:
+I used the existing Zabbix agent templates for host availability, CPU and memory monitoring, and the ICMP Ping template for network connectivity.
 
-- Linux and Windows agent monitoring
-- Host registration
-- Monitoring templates
-- Performance graphs
-- Dashboards
-- Trigger-based monitoring
+Custom monitoring items and triggers were configured for Wazuh availability.
 
-Additional monitoring documentation will be added as the project progresses.
+- [Wazuh Availability Configuration](configuration/wazuh-availability.md)
+- [Trigger Configuration](configuration/trigger-configuration.md)
+- [Dashboard Configuration](configuration/dashboard-configuration.md)
+- [Email Notification Configuration](configuration/email-notifications.md)
 
-## Alert Configuration
+## Monitoring Reports
 
-Documentation for email notifications and alert actions will be added in a future update.
+I performed controlled failure and resource utilization tests to observe how Zabbix responds to different monitoring conditions.
 
-## Dashboard Overview
+The following reports document the test procedures and available results.
 
-![Dashboard Overview](screenshots/zabbix-dashboard.png)
+- [Host Availability Monitoring](monitoring/host-availability.md)
+- [Network Connectivity Monitoring](monitoring/network-connectivity.md)
+- [CPU Utilization Monitoring](monitoring/cpu-utilization.md)
+- [Memory Utilization Monitoring](monitoring/memory-utilization.md)
+- [Wazuh Availability Monitoring](monitoring/wazuh-availability.md)
+- [Email Notification Testing](monitoring/email-notifications.md)
+
+## Screenshots
+
+### Infrastructure Overview
+
+![Infrastructure Overview](screenshots/dashboard-infrastructure-overview.png)
+
+### Network and Wazuh Availability
+
+![Network and Wazuh Availability](screenshots/dashboard-network-wazuh.png)
+
+### Registered Hosts
+
+![Registered Hosts](screenshots/registered-hosts.png)
+
+### Wazuh Availability Alerts
+
+![Wazuh Availability Alerts](screenshots/wazuh-availability-problem.png)
+
+### Email Notifications
+
+![Email Notifications](screenshots/zabbix-email-notifications.png)
 
 ## Repository Structure
 
 ```text
 zabbix-enterprise-monitoring-lab/
-│
 ├── README.md
 │
 ├── architecture/
 │   ├── network-topology.png
 │   └── zabbix-architecture.png
 │
-├── configuration/
-│
-├── dashboards/
-│
-├── deployment/
+├── setup/
 │   ├── docker-installation.md
-│   ├── host-registration.md
-│   ├── linux-agent-installation.md
-│   ├── windows-endpoint-agent.md
-│   └── zabbix-installation.md
+│   ├── zabbix-installation.md
+│   ├── docker-compose.yml
+│   ├── agent-deployment.md
+│   └── host-registration.md
 │
-├── investigations/
+├── configuration/
+│   ├── scripts/
+│   ├── wazuh.conf
+│   ├── wazuh-availability.md
+│   ├── trigger-configuration.md
+│   ├── dashboard-configuration.md
+│   └── email-notifications.md
 │
-├── notes/
+├── monitoring/
+│   ├── host-availability.md
+│   ├── network-connectivity.md
+│   ├── cpu-utilization.md
+│   ├── memory-utilization.md
+│   ├── wazuh-availability.md
+│   └── email-notifications.md
 │
 ├── screenshots/
-│   ├── docker-installation-verification.png
-│   ├── host-registration.png
-│   ├── linux-agent-service-status.png
-│   ├── registered-hosts.png
-│   ├── windows-agent-configuration.png
-│   ├── zabbix-architecture.png
-│   ├── zabbix-dashboard.png
-│   └── zabbix-login-page.png
 │
-└── trigger-tests/
+└── notes/
+    ├── lessons-learned.md
+    └── recommendations.md
 ```
 
-## Project Workflow
+## Setup Documentation
 
-1. Install Docker
-2. Deploy the Zabbix monitoring platform
-3. Install the Linux agents
-4. Install the Windows agent
-5. Register monitored hosts
-6. Configure monitoring templates
-7. Configure dashboards
-8. Configure triggers
-9. Configure email notifications
-10. Perform trigger testing
+- [Docker Installation](setup/docker-installation.md)
+- [Zabbix Installation](setup/zabbix-installation.md)
+- [Docker Compose Configuration](setup/docker-compose.yml)
+- [Agent Deployment](setup/agent-deployment.md)
+- [Host Registration](setup/host-registration.md)
 
+## Setup Order
+
+1. Docker Installation
+2. Zabbix Installation
+3. Agent Deployment
+4. Host Registration
+5. Network Connectivity and Wazuh Monitoring Configuration
+6. Trigger Configuration
+7. Dashboard Configuration
+8. Email Notification Configuration
+9. Monitoring and Failure Testing
+
+## Project Notes
+
+- [Lessons Learned](notes/lessons-learned.md)
+- [Recommendations](notes/recommendations.md)
 
 ## Author
 
